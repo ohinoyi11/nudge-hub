@@ -1,0 +1,516 @@
+
+ **A “content starter pack”**: ready-to-copy **MDX templates** for every collection (departments, services, work, insights, careers, publications, events) using placeholders.
+
+
+
+## 1) Content starter pack (MDX templates)
+
+> Put these files into the exact paths shown. Replace content later; the site will compile now with placeholders.
+
+### A) Departments (5 files)
+
+#### `content/departments/lab.mdx`
+
+```mdx
+---
+title: "Nudge Lab"
+description: "R&D and prototyping to de-risk ideas before full build."
+departmentKey: "lab"
+icon: "flask"
+featured: true
+tags: ["R&D", "Prototyping", "Experimentation"]
+primaryCTA:
+  label: "Work With Nudge Lab"
+  href: "/contact"
+secondaryCTA:
+  label: "Explore Services"
+  href: "/services"
+highlights:
+  - "Rapid prototyping and experimentation"
+  - "Pilot design and validation"
+  - "De-risking concepts for market readiness"
+capabilities:
+  - "Problem framing and discovery"
+  - "Prototype development (low/high fidelity)"
+  - "User testing and iteration"
+  - "Pilot planning and execution support"
+  - "Technical feasibility assessment"
+whoItsFor:
+  - "Startups exploring new products"
+  - "Organizations testing new service concepts"
+  - "Teams needing fast validation before investment"
+process:
+  - "Discovery & problem definition"
+  - "Prototype and test"
+  - "Iterate with evidence"
+  - "Pilot and validate"
+  - "Handoff to Solutions for full build"
+outputs:
+  - "Prototype (low/high fidelity)"
+  - "Test report with insights"
+  - "Pilot plan and measurement framework"
+  - "Validated concept summary"
+faqs:
+  - q: "How long does a typical engagement take?"
+    a: "Typically 1–6 weeks depending on scope and iteration cycles."
+  - q: "Do you build production systems?"
+    a: "Lab focuses on validation; production builds are handled by Nudge Solutions."
+---
+
+## What Nudge Lab Does
+Write a short narrative about what the Lab does (placeholder).
+
+## Typical Engagement
+Add a short description of how you run pilots and experiments (placeholder).
+```
+
+#### `content/departments/studio.mdx`
+
+```mdx
+---
+title: "Nudge Studio"
+description: "Media, branding, and digital production that turns ideas into compelling experiences."
+departmentKey: "studio"
+icon: "film"
+featured: true
+tags: ["Media", "Branding", "Design", "Production"]
+primaryCTA:
+  label: "Work With Nudge Studio"
+  href: "/contact"
+secondaryCTA:
+  label: "View Work"
+  href: "/work"
+highlights:
+  - "Media production and storytelling"
+  - "Brand identity and design systems"
+  - "Podcasts, events, and digital campaigns"
+capabilities:
+  - "Video production (shoot + edit)"
+  - "Brand identity and visual systems"
+  - "UI/UX design support (with Solutions)"
+  - "Podcast, webinar, and event production"
+  - "Campaign strategy and content systems"
+whoItsFor:
+  - "Startups and founders building trust"
+  - "Organizations running campaigns"
+  - "Educators/course creators"
+process:
+  - "Strategy & concept"
+  - "Pre-production planning"
+  - "Production"
+  - "Post-production"
+  - "Distribution support"
+outputs:
+  - "Brand identity kit"
+  - "Promo video or documentary-style content"
+  - "Podcast episodes package"
+  - "Campaign assets (reels, posters, landing visuals)"
+faqs:
+  - q: "Do you offer monthly packages?"
+    a: "Yes—retainers and subscription-style production packages are available."
+  - q: "Can you support course creators?"
+    a: "Yes—end-to-end production and learning experience support is available."
+---
+
+## Overview
+Short narrative overview (placeholder).
+
+## Studio Packages
+Add a simple list of packages (placeholder).
+```
+
+#### `content/departments/solutions.mdx`
+
+```mdx
+---
+title: "Nudge Solutions"
+description: "Product, service, and venture development—turning validated concepts into market-ready solutions."
+departmentKey: "solutions"
+icon: "wrench"
+featured: true
+tags: ["Product Development", "Venture Building", "Engineering"]
+primaryCTA:
+  label: "Build With Nudge Solutions"
+  href: "/contact"
+secondaryCTA:
+  label: "Explore Services"
+  href: "/services/product-venture-development"
+highlights:
+  - "Full-scale product development"
+  - "Venture building and incubation support"
+  - "Custom solution development for partners"
+capabilities:
+  - "Product & service development"
+  - "Venture building & incubation"
+  - "Custom solution development"
+  - "Market entry & scaling strategy support"
+  - "Technology implementation & integration"
+whoItsFor:
+  - "Startups ready to build and launch"
+  - "Corporates needing custom solutions"
+  - "Public sector and development partners"
+process:
+  - "Requirements & scope"
+  - "Architecture & planning"
+  - "Build & QA"
+  - "Launch"
+  - "Iteration & scaling"
+outputs:
+  - "Production-ready product (web/mobile)"
+  - "Technical documentation"
+  - "Launch plan and roadmap"
+  - "Maintenance and improvement plan"
+faqs:
+  - q: "Do you work on retainers?"
+    a: "Yes—ongoing maintenance and product iteration retainers are available."
+  - q: "Do you take equity?"
+    a: "Equity partnerships may be considered for selected ventures (case-by-case)."
+---
+
+## Overview
+Short narrative (placeholder).
+
+## Technical Capabilities
+List stacks and capabilities (placeholder).
+```
+
+#### `content/departments/creativity.mdx`
+
+```mdx
+---
+title: "Nudge Creativity"
+description: "Supporting the creative economy—helping creators and artistic entrepreneurs build sustainable ventures."
+departmentKey: "creativity"
+icon: "palette"
+featured: false
+tags: ["Creative Economy", "Creators", "Entrepreneurship"]
+primaryCTA:
+  label: "Partner With Nudge Creativity"
+  href: "/contact"
+secondaryCTA:
+  label: "Explore Programs"
+  href: "/events"
+highlights:
+  - "Creator support and growth pathways"
+  - "Business support for creative ventures"
+  - "Community and talent development"
+capabilities:
+  - "Creative venture support"
+  - "Training and mentorship"
+  - "Community building"
+  - "Access to production and branding support"
+whoItsFor:
+  - "Creators seeking sustainable growth"
+  - "Creative entrepreneurs launching products"
+  - "Communities building creative ecosystems"
+process:
+  - "Assessment"
+  - "Support plan"
+  - "Production/brand enablement"
+  - "Market support"
+  - "Iteration"
+outputs:
+  - "Creator growth plan"
+  - "Brand and content assets"
+  - "Launch support materials"
+faqs:
+  - q: "Is this only for media creators?"
+    a: "No—this is for creative entrepreneurs across multiple disciplines."
+---
+
+## Overview
+Short narrative (placeholder).
+```
+
+#### `content/departments/research.mdx`
+
+```mdx
+---
+title: "Nudge Research"
+description: "Evidence, market intelligence, and M&E frameworks that guide decisions and measure impact."
+departmentKey: "research"
+icon: "search"
+featured: false
+tags: ["Research", "M&E", "Insights", "Data"]
+primaryCTA:
+  label: "Work With Research Team"
+  href: "/contact"
+secondaryCTA:
+  label: "View Publications"
+  href: "/publications"
+highlights:
+  - "Research and market intelligence"
+  - "Monitoring, evaluation, and learning frameworks"
+  - "Decision support for programs and products"
+capabilities:
+  - "Market research and feasibility"
+  - "Program design and learning"
+  - "M&E frameworks and tools"
+  - "Dashboards and reporting templates"
+whoItsFor:
+  - "Partners who need evidence and insight"
+  - "Programs that require M&E frameworks"
+  - "Teams needing strategy backed by data"
+process:
+  - "Research design"
+  - "Data collection"
+  - "Analysis and synthesis"
+  - "Reporting"
+  - "Learning loop"
+outputs:
+  - "Research briefs"
+  - "M&E framework"
+  - "Dashboards and reporting templates"
+faqs:
+  - q: "Can you work with existing data?"
+    a: "Yes—analysis can be done from partner datasets and existing reports."
+---
+
+## Overview
+Short narrative (placeholder).
+```
+
+---
+
+### B) Services (5 files)
+
+#### `content/services/product-venture-development.mdx`
+
+```mdx
+---
+title: "Product & Venture Development"
+description: "From validated idea to market-ready product—engineering, QA, launch, and iteration."
+serviceKey: "product-venture-development"
+featured: true
+tags: ["Product", "Engineering", "Venture"]
+timeline: "4–16 weeks (varies by scope)"
+deliverables:
+  - "Product roadmap and scope"
+  - "Working product (web/mobile)"
+  - "QA and launch checklist"
+  - "Documentation and handover"
+process:
+  - "Discovery and scope"
+  - "Build plan and architecture"
+  - "Development and QA"
+  - "Launch"
+  - "Iteration and scaling"
+faqs:
+  - q: "Do you build MVPs or full products?"
+    a: "Both—engagement is scoped based on goals and readiness."
+---
+
+## What You Get
+Add more detail about deliverables (placeholder).
+
+## Ideal For
+Add ideal client list (placeholder).
+```
+
+(Repeat similarly for the remaining service files—if you want I can paste all 5 fully in the next message, but to keep this readable, here are the remaining **short versions** you can expand with AI.)
+
+#### `content/services/innovation-rd.mdx`
+
+```mdx
+---
+title: "Innovation & R&D"
+description: "De-risk concepts through prototyping, experimentation, and pilots."
+serviceKey: "innovation-rd"
+featured: true
+tags: ["R&D", "Prototype", "Pilot"]
+timeline: "1–6 weeks"
+deliverables: ["Prototype", "Test report", "Pilot plan"]
+process: ["Discovery", "Prototype", "Test", "Iterate", "Validate"]
+faqs:
+  - q: "Is this only for tech products?"
+    a: "No—services, programs, and operational ideas can also be tested."
+---
+## Overview
+Placeholder.
+```
+
+#### `content/services/media-branding.mdx`
+
+```mdx
+---
+title: "Media, Branding & Digital Production"
+description: "Brand systems and media production that build trust and visibility."
+serviceKey: "media-branding"
+featured: true
+tags: ["Brand", "Media", "Campaigns"]
+timeline: "2–8 weeks"
+deliverables: ["Brand kit", "Video assets", "Campaign pack"]
+process: ["Strategy", "Production", "Design", "Post", "Distribution"]
+faqs:
+  - q: "Do you offer retainer packages?"
+    a: "Yes—monthly content systems and production retainers are available."
+---
+## Overview
+Placeholder.
+```
+
+#### `content/services/research-meal.mdx`
+
+```mdx
+---
+title: "Research, M&E & Learning"
+description: "Research and evaluation systems that guide decisions and prove results."
+serviceKey: "research-meal"
+featured: false
+tags: ["Research", "M&E", "Dashboards"]
+timeline: "2–12 weeks"
+deliverables: ["Research brief", "M&E framework", "Reporting templates"]
+process: ["Design", "Collect", "Analyze", "Report", "Learn"]
+faqs:
+  - q: "Can you build simple dashboards?"
+    a: "Yes—reporting dashboards can be included as part of delivery."
+---
+## Overview
+Placeholder.
+```
+
+#### `content/services/training-knowledge-products.mdx`
+
+```mdx
+---
+title: "Training & Knowledge Products"
+description: "Workshops, playbooks, and learning experiences for teams and creators."
+serviceKey: "training-knowledge-products"
+featured: false
+tags: ["Training", "Courses", "Workshops"]
+timeline: "1–6 weeks"
+deliverables: ["Curriculum", "Slides", "Templates", "Recordings (optional)"]
+process: ["Needs assessment", "Design", "Delivery", "Support", "Iteration"]
+faqs:
+  - q: "Can sessions be remote?"
+    a: "Yes—remote and hybrid delivery are supported."
+---
+## Overview
+Placeholder.
+```
+
+---
+
+### C) Work (3 placeholder case studies)
+
+#### `content/work/placeholder-01.mdx`
+
+```mdx
+---
+title: "Product Development for a Growth-Stage Startup"
+description: "Built a scalable platform and launch plan to support customer growth."
+client: "Client Name (Placeholder)"
+industry: "Technology"
+department: "solutions"
+services: ["Product & Venture Development"]
+featured: true
+results:
+  - "Reduced manual processes by X%"
+  - "Improved onboarding time from X to Y"
+coverImage: "/images/placeholder-1.jpg"
+tags: ["Product", "Engineering"]
+---
+
+## Challenge
+Placeholder.
+
+## Approach
+Placeholder.
+
+## Solution
+Placeholder.
+
+## Outcomes
+Placeholder.
+
+## What We Delivered
+- Placeholder
+```
+
+(Repeat for `placeholder-02.mdx` and `placeholder-03.mdx` with different industries/departments.)
+
+---
+
+### D) Insights (3 placeholder posts)
+
+#### `content/insights/post-01.mdx`
+
+```mdx
+---
+title: "How Innovation Hubs Build Products That Scale"
+description: "A practical perspective on turning ideas into systems that work."
+author: "Nudge Team"
+publishedAt: "2025-12-30"
+featured: true
+tags: ["Innovation", "Product"]
+---
+
+Write the article content here (placeholder).
+```
+
+---
+
+### E) Careers (3 placeholder roles)
+
+#### `content/careers/role-01.mdx`
+
+```mdx
+---
+title: "Frontend Developer"
+description: "Build and maintain interfaces across Hub products and internal platforms."
+location: "Remote / Gombe (Placeholder)"
+type: "Contract"
+applyUrl: "mailto:hello@nudgehub.example"
+featured: true
+tags: ["Engineering", "Frontend"]
+---
+
+## Responsibilities
+- Placeholder
+
+## Requirements
+- Placeholder
+
+## How to Apply
+Send your CV and portfolio to hello@nudgehub.example (placeholder).
+```
+
+---
+
+### F) Publications (2 placeholder items)
+
+#### `content/publications/pub-01.mdx`
+
+```mdx
+---
+title: "Innovation Hub Overview Brief"
+description: "A short overview of our departments, services, and how we work."
+type: "Brief"
+publishedAt: "2025-12-30"
+fileUrl: "/downloads/placeholder.pdf"
+tags: ["Brief"]
+---
+
+Placeholder.
+```
+
+---
+
+### G) Events (2 placeholder items)
+
+#### `content/events/event-01.mdx`
+
+```mdx
+---
+title: "Founders Fireside Chat (Placeholder)"
+description: "A conversation on building, funding, and scaling from Africa."
+date: "2026-01-15"
+format: "Online"
+registrationUrl: "https://example.com"
+tags: ["Fireside", "Founders"]
+---
+
+Placeholder.
+```
+
+---

@@ -1,0 +1,456 @@
+below are **drop-in starter files** for:
+
+* `lib/content/schema.ts` (Zod schemas for every content type)
+* `lib/content/loaders.ts` (filesystem MDX loader + listing + filters)
+* plus the **minimal supporting bits** the developer needs to make it run:
+
+  * `lib/content/types.ts`
+  * `lib/content/mdx.ts` (MDX compile helper)
+  * required packages + notes
+
+Everything is written so you can build confidently.
+
+---
+
+## Install dependencies
+
+```bash
+npm i zod gray-matter next-mdx-remote
+npm i -D @types/node
+```
+
+> If you prefer not to use `next-mdx-remote`, you can compile MDX using Next’s MDX plugin, but this is the fastest “works today” approach.
+
+---
+
+## 1) `lib/content/types.ts`
+
+```ts
+// lib/content/types.ts
+export type ContentType =
+  | "departments"
+  | "services"
+  | "work"
+  | "insights"
+  | "careers"
+  | "publications"
+  | "events";
+
+export type DepartmentKey = "lab" | "studio" | "solutions" | "creativity" | "research";
+
+export type WorkDepartmentKey = DepartmentKey;
+
+export type ServiceKey =
+  | "innovation-rd"
+  | "product-venture-development"
+  | "media-branding"
+  | "research-meal"
+  | "training-knowledge-products";
+
+export type IconKey = "flask" | "film" | "wrench" | "palette" | "search";
+```
+
+---
+
+## 2) `lib/content/schema.ts` (Zod schemas)
+
+```ts
+// lib/content/schema.ts
+import { z } from "zod";
+import type { ContentType, DepartmentKey, ServiceKey, IconKey } from "./types";
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}/, "Expected ISO date like YYYY-MM-DD");
+
+const CTA = z.object({
+  label: z.string().min(1),
+  href: z.string().min(1),
+});
+
+const BaseFrontmatter = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  featured: z.boolean().optional().default(false),
+  tags: z.array(z.string().min(1)).optional().default([]),
+  publishedAt: isoDate.optional(),
+  updatedAt: isoDate.optional(),
+});
+
+export const DepartmentFrontmatter = BaseFrontmatter.extend({
+  departmentKey: z.enum(["lab", "studio", "solutions", "creativity", "research"] satisfies DepartmentKey[]),
+  icon: z.enum(["flask", "film", "wrench", "palette", "search"] satisfies IconKey[]).optional(),
+  primaryCTA: CTA.optional(),
+  secondaryCTA: CTA.optional(),
+  highlights: z.array(z.string().min(1)).optional().default([]),
+  capabilities: z.array(z.string().min(1)).optional().default([]),
+  whoItsFor: z.array(z.string().min(1)).optional().default([]),
+  process: z.array(z.string().min(1)).optional().default([]),
+  outputs: z.array(z.string().min(1)).optional().default([]),
+  faqs: z
+    .array(
+      z.object({
+        q: z.string().min(1),
+        a: z.string().min(1),
+      })
+    )
+    .optional()
+    .default([]),
+});
+
+export const ServiceFrontmatter = BaseFrontmatter.extend({
+  serviceKey: z.enum(
+    [
+      "innovation-rd",
+      "product-venture-development",
+      "media-branding",
+      "research-meal",
+      "training-knowledge-products",
+    ] satisfies ServiceKey[]
+  ),
+  timeline: z.string().optional(),
+  deliverables: z.array(z.string().min(1)).optional().default([]),
+  process: z.array(z.string().min(1)).optional().default([]),
+  faqs: z
+    .array(
+      z.object({
+        q: z.string().min(1),
+        a: z.string().min(1),
+      })
+    )
+    .optional()
+    .default([]),
+});
+
+export const WorkFrontmatter = BaseFrontmatter.extend({
+  client: z.string().optional().default("Client Name (Placeholder)"),
+  industry: z.string().optional().default("Industry (Placeholder)"),
+  department: z.enum(["lab", "studio", "solutions", "creativity", "research"] satisfies DepartmentKey[]),
+  services: z.array(z.string().min(1)).optional().default([]),
+  results: z.array(z.string().min(1)).optional().default([]),
+  coverImage: z.string().optional().default("/images/placeholder-1.jpg"),
+});
+
+export const InsightFrontmatter = BaseFrontmatter.extend({
+  author: z.string().optional().default("Nudge Team"),
+  // readingTime can be computed; allow it if supplied:
+  readingTime: z.number().int().positive().optional(),
+});
+
+export const CareerFrontmatter = BaseFrontmatter.extend({
+  location: z.string().optional().default("Remote / Gombe (Placeholder)"),
+  type: z.string().optional().default("Contract"),
+  applyUrl: z.string().optional().default("mailto:hello@nudgehub.example"),
+});
+
+export const PublicationFrontmatter = BaseFrontmatter.extend({
+  type: z.string().optional().default("Brief"),
+  fileUrl: z.string().optional().default("/downloads/placeholder.pdf"),
+});
+
+export const EventFrontmatter = BaseFrontmatter.extend({
+  date: isoDate,
+  format: z.string().optional().default("Online"),
+  registrationUrl: z.string().optional().default("https://example.com"),
+});
+
+export type DepartmentFM = z.infer<typeof DepartmentFrontmatter>;
+export type ServiceFM = z.infer<typeof ServiceFrontmatter>;
+export type WorkFM = z.infer<typeof WorkFrontmatter>;
+export type InsightFM = z.infer<typeof InsightFrontmatter>;
+export type CareerFM = z.infer<typeof CareerFrontmatter>;
+export type PublicationFM = z.infer<typeof PublicationFrontmatter>;
+export type EventFM = z.infer<typeof EventFrontmatter>;
+
+export function schemaFor(type: ContentType) {
+  switch (type) {
+    case "departments":
+      return DepartmentFrontmatter;
+    case "services":
+      return ServiceFrontmatter;
+    case "work":
+      return WorkFrontmatter;
+    case "insights":
+      return InsightFrontmatter;
+    case "careers":
+      return CareerFrontmatter;
+    case "publications":
+      return PublicationFrontmatter;
+    case "events":
+      return EventFrontmatter;
+    default: {
+      // Exhaustive check
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const _never: never = type;
+      return BaseFrontmatter;
+    }
+  }
+}
+```
+
+---
+
+## 3) `lib/content/mdx.ts` (compile helper)
+
+```ts
+// lib/content/mdx.ts
+import { serialize } from "next-mdx-remote/serialize";
+
+// Keep MDX options minimal for speed.
+// You can later add remark/rehype plugins (slug, autolink headings, etc.)
+export async function compileMdx(source: string) {
+  const mdxSource = await serialize(source, {
+    mdxOptions: {
+      development: process.env.NODE_ENV === "development",
+    },
+    parseFrontmatter: false,
+  });
+
+  return mdxSource;
+}
+```
+
+---
+
+## 4) `lib/content/loaders.ts` (filesystem loader + listing + filters)
+
+```ts
+// lib/content/loaders.ts
+import fs from "node:fs/promises";
+import path from "node:path";
+import matter from "gray-matter";
+import { cache } from "react";
+
+import type { ContentType } from "./types";
+import { schemaFor } from "./schema";
+import { compileMdx } from "./mdx";
+
+// Root content folder: /content
+const CONTENT_ROOT = path.join(process.cwd(), "content");
+
+function folderFor(type: ContentType) {
+  return path.join(CONTENT_ROOT, type);
+}
+
+export type ContentItem<TFrontmatter> = {
+  slug: string;
+  frontmatter: TFrontmatter;
+  mdx: Awaited<ReturnType<typeof compileMdx>>;
+};
+
+export type ContentListItem<TFrontmatter> = {
+  slug: string;
+  frontmatter: TFrontmatter;
+};
+
+// Utils
+async function fileExists(filePath: string) {
+  try {
+    await fs.access(filePath);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function slugFromFilename(filename: string) {
+  return filename.replace(/\.mdx?$/, "");
+}
+
+async function readRawFile(type: ContentType, slug: string) {
+  const dir = folderFor(type);
+
+  const mdxPath = path.join(dir, `${slug}.mdx`);
+  const mdPath = path.join(dir, `${slug}.md`);
+
+  if (await fileExists(mdxPath)) return fs.readFile(mdxPath, "utf8");
+  if (await fileExists(mdPath)) return fs.readFile(mdPath, "utf8");
+
+  throw new Error(`Content not found: ${type}/${slug} (.mdx or .md)`);
+}
+
+async function listFiles(type: ContentType) {
+  const dir = folderFor(type);
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  return entries
+    .filter((e) => e.isFile() && (e.name.endsWith(".mdx") || e.name.endsWith(".md")))
+    .map((e) => e.name);
+}
+
+/**
+ * getBySlug(type, slug)
+ * Loads MDX/MD from /content/{type}/{slug}.mdx
+ * Parses frontmatter, validates with zod schema, compiles MDX.
+ */
+export const getBySlug = cache(async <TFrontmatter>(type: ContentType, slug: string) => {
+  const raw = await readRawFile(type, slug);
+  const parsed = matter(raw);
+
+  const schema = schemaFor(type);
+  const frontmatter = schema.parse(parsed.data) as TFrontmatter;
+  const mdx = await compileMdx(parsed.content);
+
+  const item: ContentItem<TFrontmatter> = { slug, frontmatter, mdx };
+  return item;
+});
+
+/**
+ * getAll(type)
+ * Lists all content in /content/{type} and returns list items (no MDX compile).
+ * Used for index pages and navigation.
+ */
+export const getAll = cache(async <TFrontmatter>(type: ContentType) => {
+  const files = await listFiles(type);
+  const schema = schemaFor(type);
+
+  const items: ContentListItem<TFrontmatter>[] = [];
+
+  for (const filename of files) {
+    const slug = slugFromFilename(filename);
+    const raw = await readRawFile(type, slug);
+    const parsed = matter(raw);
+    const frontmatter = schema.parse(parsed.data) as TFrontmatter;
+    items.push({ slug, frontmatter });
+  }
+
+  // Default sort:
+  // - If publishedAt exists, sort desc
+  // - else sort by title asc
+  items.sort((a, b) => {
+    const ap = (a.frontmatter as any).publishedAt as string | undefined;
+    const bp = (b.frontmatter as any).publishedAt as string | undefined;
+
+    if (ap && bp) return bp.localeCompare(ap);
+    if (ap && !bp) return -1;
+    if (!ap && bp) return 1;
+
+    const at = (a.frontmatter as any).title as string;
+    const bt = (b.frontmatter as any).title as string;
+    return at.localeCompare(bt);
+  });
+
+  return items;
+});
+
+/**
+ * getFeatured(type, limit?)
+ */
+export const getFeatured = cache(async <TFrontmatter>(type: ContentType, limit = 3) => {
+  const all = await getAll<TFrontmatter>(type);
+  const featured = all.filter((i) => Boolean((i.frontmatter as any).featured));
+  return featured.slice(0, limit);
+});
+
+/**
+ * getTags(type)
+ */
+export const getTags = cache(async (type: ContentType) => {
+  const all = await getAll<any>(type);
+  const tagSet = new Set<string>();
+  for (const item of all) {
+    const tags: string[] = item.frontmatter.tags ?? [];
+    tags.forEach((t) => tagSet.add(t));
+  }
+  return Array.from(tagSet).sort((a, b) => a.localeCompare(b));
+});
+
+/**
+ * Work filtering helper.
+ * For /work page filters: department + industry
+ */
+export type WorkFilters = {
+  department?: string; // lab|studio|solutions|creativity|research
+  industry?: string;
+};
+
+export const getFilteredWork = cache(async (filters: WorkFilters) => {
+  const all = await getAll<any>("work");
+  return all.filter((i) => {
+    const deptOk = filters.department ? i.frontmatter.department === filters.department : true;
+    const industryOk = filters.industry ? i.frontmatter.industry === filters.industry : true;
+    return deptOk && industryOk;
+  });
+});
+
+/**
+ * generateStaticParams helper for dynamic routes.
+ * Usage:
+ * export async function generateStaticParams() {
+ *   return await getStaticParams("departments");
+ * }
+ */
+export const getStaticParams = cache(async (type: ContentType) => {
+  const all = await getAll<any>(type);
+  return all.map((i) => ({ slug: i.slug }));
+});
+```
+
+---
+
+## 5) Example usage in a dynamic route (for the dev)
+
+### `app/(site)/departments/[slug]/page.tsx`
+
+```tsx
+import { getBySlug, getStaticParams } from "@/lib/content/loaders";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { mdxComponents } from "@/components/mdx/mdx-components";
+import type { DepartmentFM } from "@/lib/content/schema";
+
+export async function generateStaticParams() {
+  return getStaticParams("departments");
+}
+
+export default async function DepartmentPage({ params }: { params: { slug: string } }) {
+  const item = await getBySlug<DepartmentFM>("departments", params.slug);
+
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-12">
+      <h1 className="text-4xl font-semibold tracking-tight">{item.frontmatter.title}</h1>
+      <p className="mt-3 text-lg text-zinc-600">{item.frontmatter.description}</p>
+
+      <div className="prose prose-zinc mt-10 max-w-none">
+        <MDXRemote source={item.mdx} components={mdxComponents} />
+      </div>
+    </main>
+  );
+}
+```
+
+> Note: Using `next-mdx-remote/rsc` is the simplest in App Router. If your setup complains, switch to `next-mdx-remote` non-RSC approach, but this usually works fine.
+
+---
+
+## 6) `components/mdx/mdx-components.tsx` (minimal)
+
+```tsx
+// components/mdx/mdx-components.tsx
+import Link from "next/link";
+
+export const mdxComponents = {
+  a: ({ href = "", children }: any) => {
+    const isExternal = href.startsWith("http");
+    if (isExternal) {
+      return (
+        <a href={href} target="_blank" rel="noreferrer" className="text-blue-600 underline underline-offset-4">
+          {children}
+        </a>
+      );
+    }
+    return (
+      <Link href={href} className="text-blue-600 underline underline-offset-4">
+        {children}
+      </Link>
+    );
+  },
+};
+```
+
+---
+
+## 7) Notes the dev will thank you for (add to README or ticket)
+
+* **No hardcoded content**: index pages must read from `/content`.
+* Dynamic pages must use `generateStaticParams()` via `getStaticParams(type)`.
+* Placeholders are expected (logos, contact, case studies).
+* Brand: white base, black typography, blue accents.
+
+---
