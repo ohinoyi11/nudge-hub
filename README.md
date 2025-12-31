@@ -1,98 +1,36 @@
-# Nudge Innovation Hub Website (Next.js + Tailwind)
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-This repository contains the official website for **Nudge Innovation Hub**.
+## Getting Started
 
-## Tech Stack
-- Next.js (App Router) + TypeScript
-- Tailwind CSS
-- shadcn/ui + lucide-react icons
-- Content as MDX files in `/content` (no CMS required)
-- Deploy: Vercel
+First, run the development server:
 
-## Brand
-- Colors: **Blue, Black, White**
-- Logos: stored in `/public/logo` (multiple sizes/variants)
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
 
-## Site Map (Routes)
-Core:
-- `/` Home
-- `/about`
-- `/leadership`
-- `/contact`
-- `/privacy`
-- `/terms`
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-Departments:
-- `/departments`
-- `/departments/[slug]` where slug ∈ { lab, studio, solutions, creativity, research }
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-Services:
-- `/services`
-- `/services/[slug]` where slug ∈ { innovation-rd, product-venture-development, media-branding, research-meal, training-knowledge-products }
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-Work:
-- `/work`
-- `/work/[slug]`
+## Learn More
 
-Knowledge:
-- `/insights`
-- `/insights/[slug]`
-- `/publications`
-- `/events`
+To learn more about Next.js, take a look at the following resources:
 
-Partners & Careers:
-- `/partners`
-- `/careers`
-- `/careers/[slug]`
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-## Content System (Important)
-All site content is stored in `/content/*` as **MDX** with frontmatter.
-Dynamic pages (departments/services/work/insights/careers) are generated from these MDX files.
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-Folder structure:
-- `content/departments/*.mdx`
-- `content/services/*.mdx`
-- `content/work/*.mdx`
-- `content/insights/*.mdx`
-- `content/careers/*.mdx`
-- `content/publications/*.mdx`
-- `content/events/*.mdx`
+## Deploy on Vercel
 
-### Frontmatter Rules
-Every MDX file must include:
-- `title` (string)
-- `description` (string)
-- `featured` (boolean, optional)
-- `tags` (string[], optional)
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Other fields vary by collection. See `lib/content/schema.ts` (Zod schemas).
-
-## Development Setup
-1. Install deps:
-   - `npm install`
-2. Run dev:
-   - `npm run dev`
-3. Build:
-   - `npm run build`
-
-## Contact Form
-Placeholders are used by default:
-- Email: hello@nudgehub.example
-- WhatsApp: +234 800 000 0000
-Recommended implementation:
-- Option A: Formspree/Basin (fastest)
-- Option B: `/app/api/contact/route.ts` + Resend
-
-## Navigation Data
-Navigation and footer links must be controlled from a single source of truth:
-- `lib/constants.ts` exports `NAV_ITEMS` and `FOOTER_COLUMNS`
-
-## Implementation Notes
-- Keep layouts minimal: white background, black text, blue accents.
-- Use shared section components and templates to avoid one-off page designs.
-- All list pages (Work/Insights/Careers/etc.) should render from content files—no hard-coded items.
-
-## Deployment (Vercel)
-- Push to GitHub
-- Import into Vercel
-- Add env vars only if needed for contact form or analytics
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
