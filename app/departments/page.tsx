@@ -36,7 +36,7 @@ export default async function DepartmentsIndex() {
                         const Icon = frontmatter.icon ? ICONS[frontmatter.icon] : FlaskConical;
                         return (
                             <Card key={slug} className="flex flex-col h-full hover:shadow-lg transition-all group">
-                                <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-brand-blue/5 text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                                <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-brand-blue/10 text-brand-blue group-hover:bg-brand-blue/90 group-hover:text-white transition-colors">
                                     {Icon && <Icon className="h-7 w-7" />}
                                 </div>
 

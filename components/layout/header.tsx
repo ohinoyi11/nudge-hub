@@ -1,14 +1,34 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { NAV_ITEMS } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function Header() {
+    const { scrollY } = useScroll();
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useMotionValueEvent(scrollY, "change", (latest) => {
+        setIsScrolled(latest > 20);
+    });
+
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-zinc-200 bg-white/80 backdrop-blur-md">
-            <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
-                <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight">
-                    {/* Logo placeholder, using text for now */}
-                    <span className="text-brand-blue">Nudge</span>Hub
+        <motion.header
+            className={cn(
+                "fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-300",
+                isScrolled ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-brand-slate" : "bg-transparent"
+            )}
+            initial={{ y: -100 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.5 }}
+        >
+            <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-6">
+                <Link href="/" className="flex items-center gap-2 font-bold text-2xl tracking-tighter">
+                    <span className={cn("transition-colors", isScrolled ? "text-brand-black" : "text-white")}>Nudge</span>
+                    <span className="text-brand-blue">Hub</span>
                 </Link>
 
                 <nav className="hidden md:flex gap-8">
@@ -16,7 +36,10 @@ export function Header() {
                         <Link
                             key={item.href}
                             href={item.href}
-                            className="text-sm font-medium text-zinc-600 hover:text-brand-black transition-colors"
+                            className={cn(
+                                "text-sm font-medium transition-colors hover:text-brand-blue",
+                                isScrolled ? "text-zinc-600" : "text-white/90"
+                            )}
                         >
                             {item.label}
                         </Link>
@@ -24,12 +47,17 @@ export function Header() {
                 </nav>
 
                 <div className="flex items-center gap-4">
-                    <Button variant="primary" size="sm" href="/contact">
+                    <Button
+                        variant={isScrolled ? "primary" : "secondary"}
+                        size="sm"
+                        href="/contact"
+                        className={isScrolled ? "bg-brand-blue text-white hover:bg-brand-blue/90" : "bg-white text-brand-blue hover:bg-white/90"}
+                    >
                         Get Started
                     </Button>
                     {/* Mobile menu trigger would go here */}
                 </div>
             </div>
-        </header>
+        </motion.header>
     );
 }
