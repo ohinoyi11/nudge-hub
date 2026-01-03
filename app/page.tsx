@@ -6,6 +6,7 @@ import { getFeatured } from "@/lib/content/loaders";
 import { DepartmentFM, ServiceFM, InsightFM } from "@/lib/content/schema";
 import { ArrowRight, FlaskConical, Clapperboard, Wrench, Palette, Search, Users, Target, Zap, Globe, Calendar } from "lucide-react";
 import { FadeIn } from "@/components/shared/fade-in";
+import { HeroTitle } from "@/components/home/hero-title";
 
 const ICONS: Record<string, any> = {
   flask: FlaskConical,
@@ -50,21 +51,15 @@ export default async function Home() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-brand-blue/40 blur-[120px] rounded-full opacity-50 pointer-events-none" />
 
         <div className="container relative z-10 px-4 md:px-6 flex flex-col items-center text-center">
-          <FadeIn>
-            <h1 className="text-5xl font-black tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl text-balance leading-[0.9]">
-              GUIDING <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-400">TRANSFORMATION</span> <br />
-              <span className="text-brand-blue">THROUGH INNOVATION</span>
-            </h1>
-          </FadeIn>
+          <HeroTitle />
 
-          <FadeIn delay={0.2}>
+          <FadeIn delay={0.8}>
             <p className="mx-auto mt-8 max-w-2xl text-lg text-zinc-400 md:text-xl text-balance font-light">
               We provide the infrastructure, expertise, and networks necessary to turn disparate ideas into sustainable impact.
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.4} className="mt-12 flex flex-col sm:flex-row gap-4">
+          <FadeIn delay={1.0} className="mt-12 flex flex-col sm:flex-row gap-4">
             <Button size="lg" href="/contact" withArrow>
               Start Your Project
             </Button>
