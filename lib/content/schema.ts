@@ -94,6 +94,19 @@ export const EventFrontmatter = BaseFrontmatter.extend({
     registrationUrl: z.string().optional().default("https://example.com"),
 });
 
+export const LandingSectionFrontmatter = BaseFrontmatter.extend({
+    // Generic fields for flexibility
+    subtitle: z.string().optional(),
+    items: z.array(z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        icon: z.string().optional(), // For principles
+        link: z.string().optional(),
+    })).optional().default([]),
+    primaryCTA: CTA.optional(),
+    secondaryCTA: CTA.optional(),
+});
+
 export type DepartmentFM = z.infer<typeof DepartmentFrontmatter>;
 export type ServiceFM = z.infer<typeof ServiceFrontmatter>;
 export type WorkFM = z.infer<typeof WorkFrontmatter>;
@@ -101,6 +114,7 @@ export type InsightFM = z.infer<typeof InsightFrontmatter>;
 export type CareerFM = z.infer<typeof CareerFrontmatter>;
 export type PublicationFM = z.infer<typeof PublicationFrontmatter>;
 export type EventFM = z.infer<typeof EventFrontmatter>;
+export type LandingSectionFM = z.infer<typeof LandingSectionFrontmatter>;
 
 export function schemaFor(type: ContentType) {
     switch (type) {
@@ -118,6 +132,8 @@ export function schemaFor(type: ContentType) {
             return PublicationFrontmatter;
         case "events":
             return EventFrontmatter;
+        case "landing-sections":
+            return LandingSectionFrontmatter;
         default: {
             // Exhaustive check
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
