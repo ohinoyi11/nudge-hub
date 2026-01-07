@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 export function HeroTitle() {
-    const container = {
+    const container: Variants = {
         hidden: { opacity: 0 },
         show: {
             opacity: 1,
@@ -14,13 +14,13 @@ export function HeroTitle() {
         },
     };
 
-    const item = {
+    const item: Variants = {
         hidden: { y: 40, opacity: 0 },
         show: {
             y: 0,
             opacity: 1,
             transition: {
-                ease: [0.16, 1, 0.3, 1], // Custom ease for "premium" feel
+                ease: [0.16, 1, 0.3, 1],
                 duration: 1,
             }
         },

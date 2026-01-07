@@ -12,7 +12,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: "Nudge Innovation Hub",
-  description: "De-risking innovation, building ventures, and empowering creators.",
+  description: "Guiding Transformation Through Innovation.",
 };
 
 export default function RootLayout({

@@ -5,7 +5,8 @@ export type ContentType =
   | "insights"
   | "careers"
   | "publications"
-  | "events";
+  | "events"
+  | "landing-sections";
 
 export type DepartmentKey = "lab" | "studio" | "solutions" | "creativity" | "research";
 
