@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 interface ApplicationFormProps {
@@ -129,7 +130,7 @@ export function ApplicationForm({ jobTitle }: ApplicationFormProps) {
                 {isSubmitting ? "Submitting..." : `Apply for ${jobTitle} Role`}
             </Button>
             <p className="text-xs text-center text-zinc-500 mt-4">
-                By submitting this application, you agree to our Privacy Policy regarding the processing of your personal data.
+                By submitting this application, you agree to our <Link href="/privacy" className="underline hover:text-brand-blue">Privacy Policy</Link> regarding the processing of your personal data.
             </p>
         </form>
     );

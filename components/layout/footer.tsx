@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { FOOTER_COLUMNS } from "@/lib/constants";
 
 export function Footer() {
@@ -7,9 +8,8 @@ export function Footer() {
             <div className="container mx-auto max-w-7xl px-4 py-16 md:px-6 lg:py-24">
                 <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-16">
                     <div className="col-span-1 md:col-span-1">
-                        <Link href="/" className="flex items-center gap-2 font-bold text-2xl tracking-tighter text-white">
-                            <span className="text-white">Nudge</span>
-                            <span className="text-brand-blue">Hub</span>
+                        <Link href="/" className="flex items-center gap-2 mb-6">
+                            <Image src="/brands/Frame 18@2x-1.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-10 w-auto object-contain" />
                         </Link>
                         <p className="mt-6 text-sm leading-relaxed text-zinc-400">
                             Guiding Transformation Through Innovation.

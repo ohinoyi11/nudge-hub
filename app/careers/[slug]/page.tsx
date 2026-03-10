@@ -4,6 +4,7 @@ import { mdxComponents } from "@/components/mdx/mdx-components";
 import type { CareerFM } from "@/lib/content/schema";
 import { Section } from "@/components/shared/section";
 import { MapPin, Clock, Briefcase } from "lucide-react";
+import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { ApplicationForm } from "@/components/careers/application-form";
 import { ApplyButton } from "@/components/careers/apply-button";
@@ -94,9 +95,9 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                     {/* Right Column: Sidebar (25%) */}
                     <div className="lg:col-span-1">
                         <Card className="p-6 sticky top-24 border-0 shadow-sm rounded-xl bg-white flex flex-col items-center text-center">
-                            {/* Placeholder for Logo */}
-                            <div className="w-20 h-20 bg-brand-blue text-white rounded-lg flex items-center justify-center text-2xl font-bold mb-6 shadow-sm">
-                                N
+                            {/* Logo */}
+                            <div className="w-20 h-20 mb-6 flex items-center justify-center">
+                                <Image src="/brands/Logo Square - Black.jpg" alt="Nudge Hub Logo" width={80} height={80} className="rounded-lg object-contain shadow-sm" />
                             </div>
 
                             <h3 className="font-bold text-lg text-zinc-900 mb-3">Nudge Innovation Hub</h3>

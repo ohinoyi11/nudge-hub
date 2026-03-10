@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { usePathname } from "next/navigation";
@@ -38,9 +39,12 @@ export function Header() {
             transition={{ duration: 0.5 }}
         >
             <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
-                <Link href="/" className="flex items-center gap-2 font-bold text-2xl tracking-tighter">
-                    <span className={cn("transition-colors", isScrolled ? "text-brand-black" : "text-white")}>Nudge</span>
-                    <span className="text-brand-blue">Hub</span>
+                <Link href="/" className="flex items-center gap-2">
+                    {isScrolled ? (
+                        <Image src="/brands/Frame 18@2x.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-8 w-auto object-contain" priority />
+                    ) : (
+                        <Image src="/brands/Frame 18@2x-1.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-8 w-auto object-contain" priority />
+                    )}
                 </Link>
 
                 <nav className="hidden md:flex gap-8">
