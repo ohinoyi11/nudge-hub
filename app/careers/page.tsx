@@ -36,7 +36,12 @@ export default async function CareersPage() {
                                         <p className="text-zinc-600 mb-4 line-clamp-2">
                                             {frontmatter.description}
                                         </p>
-                                        <div className="flex flex-wrap gap-4 text-sm font-medium text-zinc-500">
+                                        <div className="flex flex-wrap gap-4 text-sm font-medium text-zinc-500 items-center">
+                                            {frontmatter.status === "closed" && (
+                                                <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-zinc-100 text-zinc-700">
+                                                    Closed
+                                                </span>
+                                            )}
                                             <div className="flex items-center gap-1.5">
                                                 <MapPin className="w-4 h-4" />
                                                 {frontmatter.location}

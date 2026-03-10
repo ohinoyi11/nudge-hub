@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const item = await getBySlug<CareerFM>("careers", slug);
-    const { title, description, location, type, applyUrl } = item.frontmatter;
+    const { title, description, location, type, applyUrl, status } = item.frontmatter;
 
     return (
         <div className="bg-zinc-50 min-h-screen py-12 md:py-20">
@@ -60,10 +60,16 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between flex-wrap gap-4 bg-zinc-50/50 p-4 rounded-lg border border-zinc-100 mb-10">
-                                    <p className="text-zinc-600">Interested in this role?</p>
-                                    <ApplyButton />
-                                </div>
+                                {status === "closed" ? (
+                                    <div className="flex items-center justify-between flex-wrap gap-4 bg-zinc-50/50 p-4 rounded-lg border border-zinc-200 mb-10">
+                                        <p className="text-zinc-600 font-medium">This position is no longer accepting applications.</p>
+                                    </div>
+                                ) : (
+                                    <div className="flex items-center justify-between flex-wrap gap-4 bg-zinc-50/50 p-4 rounded-lg border border-zinc-100 mb-10">
+                                        <p className="text-zinc-600">Interested in this role?</p>
+                                        <ApplyButton />
+                                    </div>
+                                )}
                             </div>
 
                             <div className="prose prose-zinc prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-brand-blue prose-a:no-underline hover:prose-a:underline">
@@ -72,15 +78,17 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                         </Card>
 
                         {/* Application Form Card */}
-                        <Card id="apply-form" className="p-8 md:p-12 border-0 shadow-sm rounded-xl bg-white scroll-mt-24">
-                            <div className="mb-8 border-b border-zinc-100 pb-6">
-                                <h3 className="text-2xl font-bold text-zinc-900 mb-2">Apply for this position</h3>
-                                <p className="text-zinc-600">
-                                    Please fill out the form below to apply for the {title} role.
-                                </p>
-                            </div>
-                            <ApplicationForm jobTitle={title} />
-                        </Card>
+                        {status !== "closed" && (
+                            <Card id="apply-form" className="p-8 md:p-12 border-0 shadow-sm rounded-xl bg-white scroll-mt-24">
+                                <div className="mb-8 border-b border-zinc-100 pb-6">
+                                    <h3 className="text-2xl font-bold text-zinc-900 mb-2">Apply for this position</h3>
+                                    <p className="text-zinc-600">
+                                        Please fill out the form below to apply for the {title} role.
+                                    </p>
+                                </div>
+                                <ApplicationForm jobTitle={title} />
+                            </Card>
+                        )}
                     </div>
 
                     {/* Right Column: Sidebar (25%) */}

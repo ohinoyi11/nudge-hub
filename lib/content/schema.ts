@@ -81,6 +81,7 @@ export const CareerFrontmatter = BaseFrontmatter.extend({
     location: z.string().optional().default("Remote / Gombe (Placeholder)"),
     type: z.string().optional().default("Contract"),
     applyUrl: z.string().optional().default("mailto:hello@nudgehub.example"),
+    status: z.enum(["open", "closed"]).optional().default("open"),
 });
 
 export const PublicationFrontmatter = BaseFrontmatter.extend({
