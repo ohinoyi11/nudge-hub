@@ -41,9 +41,9 @@ export function Header() {
             <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:px-6">
                 <Link href="/" className="flex items-center gap-2">
                     {isScrolled ? (
-                        <Image src="/brands/Frame 18@2x.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-8 w-auto object-contain" priority />
+                        <Image src="/brands/logo-horizontal-black.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-8 w-auto object-contain" priority />
                     ) : (
-                        <Image src="/brands/Frame 18@2x-1.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-8 w-auto object-contain" priority />
+                        <Image src="/brands/logo-horizontal-white.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-8 w-auto object-contain" priority />
                     )}
                 </Link>
 

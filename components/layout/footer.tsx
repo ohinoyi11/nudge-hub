@@ -9,7 +9,7 @@ export function Footer() {
                 <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-16">
                     <div className="col-span-1 md:col-span-1">
                         <Link href="/" className="flex items-center gap-2 mb-6">
-                            <Image src="/brands/Frame 18@2x-1.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-10 w-auto object-contain" />
+                            <Image src="/brands/logo-horizontal-white.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-10 w-auto object-contain" />
                         </Link>
                         <p className="mt-6 text-sm leading-relaxed text-zinc-400">
                             Guiding Transformation Through Innovation.
