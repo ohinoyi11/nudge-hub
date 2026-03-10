@@ -1,0 +1,22 @@
+
+> temp_app@0.1.0 build
+> next build
+
+▲ Next.js 16.1.1 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 12.1s
+  Running TypeScript ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/28) ...
+Error occurred prerendering page "/careers/product-designer". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: Event handlers cannot be passed to Client Component props.
+  {onClick: function onClick, className: ..., children: ...}
+            ^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at stringify (<anonymous>) {
+  digest: '1618390395'
+}
+Export encountered an error on /careers/[slug]/page: /careers/product-designer, exiting the build.
+  Generating static pages using 7 workers (7/28) 
+⨯ Next.js build worker exited with code: 1 and signal: null
