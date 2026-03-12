@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const item = await getBySlug<CareerFM>("careers", slug);
-    const { title, description, location, type, applyUrl, status } = item.frontmatter;
+    const { title, description, location, type, applyUrl = null, status } = item.frontmatter;
 
     return (
         <div className="bg-zinc-50 min-h-screen py-12 md:py-20">
@@ -68,7 +68,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                                 ) : (
                                     <div className="flex items-center justify-between flex-wrap gap-4 bg-zinc-50/50 p-4 rounded-lg border border-zinc-100 mb-10">
                                         <p className="text-zinc-600">Interested in this role?</p>
-                                        <ApplyButton />
+                                        <ApplyButton applyUrl={applyUrl} />
                                     </div>
                                 )}
                             </div>
@@ -79,7 +79,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                         </Card>
 
                         {/* Application Form Card */}
-                        {status !== "closed" && (
+                        {/* {status !== "closed" && applyUrl && (
                             <Card id="apply-form" className="p-8 md:p-12 border-0 shadow-sm rounded-xl bg-white scroll-mt-24">
                                 <div className="mb-8 border-b border-zinc-100 pb-6">
                                     <h3 className="text-2xl font-bold text-zinc-900 mb-2">Apply for this position</h3>
@@ -89,7 +89,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                                 </div>
                                 <ApplicationForm jobTitle={title} />
                             </Card>
-                        )}
+                        )} */}
                     </div>
 
                     {/* Right Column: Sidebar (25%) */}
