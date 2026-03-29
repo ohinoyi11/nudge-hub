@@ -75,7 +75,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Partners Strip */}
+      {/* Partners Strip
       <div className="bg-brand-black border-t border-white/10 py-10 overflow-hidden">
         <div className="container px-4 md:px-6 mx-auto">
           <p className="text-center text-sm font-medium text-zinc-500 uppercase tracking-widest mb-6">Trusted By Innovative Organizations</p>
@@ -85,7 +85,7 @@ export default async function Home() {
             ))}
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Guiding Principles */}
       <Section className="bg-zinc-50">

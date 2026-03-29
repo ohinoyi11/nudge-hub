@@ -80,7 +80,7 @@ export const InsightFrontmatter = BaseFrontmatter.extend({
 export const CareerFrontmatter = BaseFrontmatter.extend({
     location: z.string().optional().default("Remote / Gombe (Placeholder)"),
     type: z.string().optional().default("Contract"),
-    applyUrl: z.string().optional().default("mailto:hello@nudgehub.example"),
+    applyUrl: z.string().optional().default("mailto:info@thenudgehub.com"),
     status: z.enum(["open", "closed"]).optional().default("open"),
 });
 

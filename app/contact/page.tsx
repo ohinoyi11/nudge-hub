@@ -1,6 +1,6 @@
 import { Section } from "@/components/shared/section";
-import { Button } from "@/components/ui/button";
 import { Mail, MessageSquare, MapPin } from "lucide-react";
+import { ContactForm } from "./ContactForm";
 
 export const metadata = {
     title: "Contact Us - Nudge Innovation Hub",
@@ -32,7 +32,7 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h3 className="font-semibold text-zinc-900">Email</h3>
-                                    <a href="mailto:hello@nudgehub.example" className="text-brand-blue hover:underline">hello@nudgehub.example</a>
+                                    <a href="mailto:info@thenudgehub.com" className="text-brand-blue hover:underline">info@thenudgehub.com</a>
                                 </div>
                             </div>
 
@@ -42,7 +42,7 @@ export default function ContactPage() {
                                 </div>
                                 <div>
                                     <h3 className="font-semibold text-zinc-900">WhatsApp</h3>
-                                    <a href="https://wa.me/2348000000000" className="text-brand-blue hover:underline">+234 800 000 0000</a>
+                                    <a href="https://wa.me/2348105008154" className="text-brand-blue hover:underline">+234 810 500 8154</a>
                                 </div>
                             </div>
 
@@ -53,8 +53,8 @@ export default function ContactPage() {
                                 <div>
                                     <h3 className="font-semibold text-zinc-900">Office</h3>
                                     <p className="text-zinc-600">
-                                        123 Innovation Drive,<br />
-                                        Tech City, Gombe, Nigeria
+                                        No. 3 Old Mile 3 Road, Beside Gombe International Hotel<br />
+                                        Gombe, Gombe State, Nigeria
                                     </p>
                                 </div>
                             </div>
@@ -62,36 +62,7 @@ export default function ContactPage() {
                     </div>
 
                     <div className="bg-white p-8 rounded-2xl border border-zinc-200 shadow-sm">
-                        <form className="space-y-4">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                    <label htmlFor="name" className="text-sm font-medium text-zinc-900">Name</label>
-                                    <input type="text" id="name" className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue" placeholder="John Doe" />
-                                </div>
-                                <div className="space-y-2">
-                                    <label htmlFor="email" className="text-sm font-medium text-zinc-900">Email</label>
-                                    <input type="email" id="email" className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue" placeholder="john@example.com" />
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <label htmlFor="subject" className="text-sm font-medium text-zinc-900">Subject</label>
-                                <select id="subject" className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-600 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue">
-                                    <option>General Inquiry</option>
-                                    <option>Work with Lab</option>
-                                    <option>Work with Studio</option>
-                                    <option>Work with Solutions</option>
-                                    <option>Careers</option>
-                                </select>
-                            </div>
-
-                            <div className="space-y-2">
-                                <label htmlFor="message" className="text-sm font-medium text-zinc-900">Message</label>
-                                <textarea id="message" className="flex min-h-[120px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue" placeholder="How can we help you?"></textarea>
-                            </div>
-
-                            <Button type="submit" className="w-full">Send Message</Button>
-                        </form>
+                        <ContactForm />
                     </div>
                 </div>
             </Section>
