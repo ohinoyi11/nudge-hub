@@ -1,5 +1,6 @@
 import { Section } from "@/components/shared/section";
-import { Mail, MessageSquare, MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Mail, MessageSquare, MapPin } from "lucide-react";
 import { ContactForm } from "./ContactForm";
 
 export const metadata = {
@@ -11,9 +12,16 @@ export default function ContactPage() {
     return (
         <>
             <Section className="bg-zinc-50 border-b border-zinc-200">
+                <Link
+                    href="/"
+                    className="mb-6 inline-flex items-center gap-2 text-sm text-zinc-600 transition-colors hover:text-zinc-950"
+                >
+                    <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                    Back to Home
+                </Link>
                 <h1 className="text-4xl font-bold tracking-tight">Contact Us</h1>
                 <p className="mt-4 text-xl text-zinc-600 max-w-2xl">
-                    Have a project in mind or want to learn more about our work? We'd love to hear from you.
+                    Have a project in mind or want to learn more about our work? We&apos;d love to hear from you.
                 </p>
             </Section>
 

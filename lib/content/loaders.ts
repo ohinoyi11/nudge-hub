@@ -5,10 +5,24 @@ import { cache } from "react";
 
 import type { ContentType } from "./types";
 import { schemaFor } from "./schema";
+import type { WorkFM } from "./schema";
 import { compileMdx } from "./mdx";
 
 // Root content folder: /content
 const CONTENT_ROOT = path.join(process.cwd(), "content");
+
+type SortableFrontmatter = {
+    title: string;
+    publishedAt?: string;
+};
+
+type FeaturedFrontmatter = SortableFrontmatter & {
+    featured?: boolean;
+};
+
+type TaggedFrontmatter = SortableFrontmatter & {
+    tags?: string[];
+};
 
 function folderFor(type: ContentType) {
     return path.join(CONTENT_ROOT, type);
@@ -59,8 +73,10 @@ async function listFiles(type: ContentType) {
             .filter((e) => e.isFile() && (e.name.endsWith(".mdx") || e.name.endsWith(".md")))
             .map((e) => e.name);
     } catch (error) {
-        // Return empty list if directory doesn't exist yet
-        return [];
+        if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+            return [];
+        }
+        throw error;
     }
 }
 
@@ -90,41 +106,47 @@ export const getAll = cache(async <TFrontmatter>(type: ContentType) => {
     const files = await listFiles(type);
     const schema = schemaFor(type);
 
-    const items: ContentListItem<TFrontmatter>[] = [];
+    const items: Array<{
+        item: ContentListItem<TFrontmatter>;
+        publishedAt?: string;
+        title: string;
+    }> = [];
 
     for (const filename of files) {
         const slug = slugFromFilename(filename);
         const raw = await readRawFile(type, slug);
         const parsed = matter(raw);
-        const frontmatter = schema.parse(parsed.data) as TFrontmatter;
-        items.push({ slug, frontmatter });
+        const frontmatter = schema.parse(parsed.data);
+        items.push({
+            item: { slug, frontmatter: frontmatter as TFrontmatter },
+            publishedAt: frontmatter.publishedAt,
+            title: frontmatter.title,
+        });
     }
 
     // Default sort:
     // - If publishedAt exists, sort desc
     // - else sort by title asc
     items.sort((a, b) => {
-        const ap = (a.frontmatter as any).publishedAt as string | undefined;
-        const bp = (b.frontmatter as any).publishedAt as string | undefined;
+        const ap = a.publishedAt;
+        const bp = b.publishedAt;
 
         if (ap && bp) return bp.localeCompare(ap);
         if (ap && !bp) return -1;
         if (!ap && bp) return 1;
 
-        const at = (a.frontmatter as any).title as string;
-        const bt = (b.frontmatter as any).title as string;
-        return at.localeCompare(bt);
+        return a.title.localeCompare(b.title);
     });
 
-    return items;
+    return items.map(({ item }) => item);
 });
 
 /**
  * getFeatured(type, limit?)
  */
-export const getFeatured = cache(async <TFrontmatter>(type: ContentType, limit = 3) => {
+export const getFeatured = cache(async <TFrontmatter extends FeaturedFrontmatter = FeaturedFrontmatter>(type: ContentType, limit = 3) => {
     const all = await getAll<TFrontmatter>(type);
-    const featured = all.filter((i) => Boolean((i.frontmatter as any).featured));
+    const featured = all.filter((i) => Boolean(i.frontmatter.featured));
     return featured.slice(0, limit);
 });
 
@@ -132,7 +154,7 @@ export const getFeatured = cache(async <TFrontmatter>(type: ContentType, limit =
  * getTags(type)
  */
 export const getTags = cache(async (type: ContentType) => {
-    const all = await getAll<any>(type);
+    const all = await getAll<TaggedFrontmatter>(type);
     const tagSet = new Set<string>();
     for (const item of all) {
         const tags: string[] = item.frontmatter.tags ?? [];
@@ -151,7 +173,7 @@ export type WorkFilters = {
 };
 
 export const getFilteredWork = cache(async (filters: WorkFilters) => {
-    const all = await getAll<any>("work");
+    const all = await getAll<WorkFM>("work");
     return all.filter((i) => {
         const deptOk = filters.department ? i.frontmatter.department === filters.department : true;
         const industryOk = filters.industry ? i.frontmatter.industry === filters.industry : true;
@@ -167,6 +189,6 @@ export const getFilteredWork = cache(async (filters: WorkFilters) => {
  * }
  */
 export const getStaticParams = cache(async (type: ContentType) => {
-    const all = await getAll<any>(type);
+    const all = await getAll<SortableFrontmatter>(type);
     return all.map((i) => ({ slug: i.slug }));
 });

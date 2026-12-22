@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google"; // Changed from Geist
+import { Inter, Syne } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-syne",
 });
 
 export const metadata: Metadata = {
@@ -21,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${poppins.variable} font-sans flex min-h-screen flex-col bg-white text-zinc-900 antialiased selection:bg-brand-blue/30 selection:text-brand-black`}>
+    <html lang="en" className={`${inter.variable} ${syne.variable}`}>
+      <body className="flex min-h-screen flex-col bg-hub-ivory font-sans text-hub-black antialiased selection:bg-hub-focus/30 selection:text-hub-black">
         <Header />
         <main className="flex-1">
           {children}

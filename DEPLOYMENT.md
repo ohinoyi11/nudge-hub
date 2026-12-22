@@ -4,7 +4,7 @@ This guide outlines the steps to deploy the application to a VPS using aaPanel.
 
 ## Prerequisites
 - A VPS with **aaPanel** installed.
-- **Node.js** manager installed in aaPanel (Recommended: Node.js 18 or 20).
+- **Node.js** manager installed in aaPanel (Required: Node.js >=20.9.0 for Next.js 16.1.1).
 - Domain name pointed to your VPS IP.
 
 ## Method 1: Standard Deployment (Recommended)

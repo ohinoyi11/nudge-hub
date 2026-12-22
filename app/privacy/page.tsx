@@ -23,7 +23,7 @@ export default function PrivacyPage() {
                 <p>We may change this privacy policy from time to time. If we make changes, we will notify you by revising the date at the top of the policy.</p>
 
                 <h2>6. Contact Us</h2>
-                <p>If you have any questions about this privacy policy, please contact us at privacy@nudgehub.example.</p>
+                <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:info@thenudgehub.com">info@thenudgehub.com</a>.</p>
             </div>
         </Section>
     );

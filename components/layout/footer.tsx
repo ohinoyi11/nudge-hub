@@ -1,42 +1,101 @@
 import Link from "next/link";
-import Image from "next/image";
-import { FOOTER_COLUMNS } from "@/lib/constants";
+
+const SERVICE_LINKS = [
+    { label: "Innovation & R&D", href: "/services/innovation-rd" },
+    { label: "Product & venture development", href: "/services/product-venture-development" },
+    { label: "Media production", href: "/services/media-branding" },
+    { label: "Research, M&E & learning", href: "/services/research-meal" },
+    { label: "Training & knowledge products", href: "/services/training-knowledge-products" },
+    { label: "Community programmes", href: "/contact" },
+];
+
+const HUB_LINKS = [
+    { label: "About us", href: "/about" },
+    { label: "Our work", href: "/work" },
+    { label: "Departments", href: "/departments" },
+    { label: "Careers", href: "/careers" },
+    { label: "Contact", href: "/contact" },
+];
 
 export function Footer() {
     return (
-        <footer className="bg-brand-black text-white border-t border-white/10">
-            <div className="container mx-auto max-w-7xl px-4 py-16 md:px-6 lg:py-24">
-                <div className="grid grid-cols-1 gap-12 md:grid-cols-4 lg:gap-16">
-                    <div className="col-span-1 md:col-span-1">
-                        <Link href="/" className="flex items-center gap-2 mb-6">
-                            <Image src="/brands/logo-horizontal-white.png" alt="Nudge Innovation Hub" width={160} height={40} className="h-10 w-auto object-contain" />
+        <footer className="site-footer">
+            <div className="home-wrap">
+                <div className="site-footer-grid">
+                    <div className="site-footer-brand">
+                        <Link href="/">
+                            NUDGE INNOVATION HUB
                         </Link>
-                        <p className="mt-6 text-sm leading-relaxed text-zinc-400">
-                            Guiding Transformation Through Innovation.
+                        <p>
+                            A technology and innovation hub in Gombe, Nigeria: data, products, media, talent and consultancy for partners worldwide.
                         </p>
+                        <address>
+                            <a
+                                href="https://maps.app.goo.gl/CABAkJYwYZFbSCCy5"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                03, Old Mile 3 Road, Along Gombe International Hotel,
+                                <br />
+                                Gombe, Gombe State, Nigeria
+                            </a>
+                        </address>
                     </div>
 
-                    {FOOTER_COLUMNS.map((col) => (
-                        <div key={col.title}>
-                            <h3 className="font-bold text-lg text-brand-blue font-poppins">{col.title}</h3>
-                            <ul className="mt-6 space-y-4 text-sm">
-                                {col.links.map((link) => (
-                                    <li key={link.href}>
-                                        <Link href={link.href} className="text-zinc-400 hover:text-white transition-colors">
-                                            {link.label}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    ))}
-                </div>
-                <div className="mt-16 flex flex-col items-center justify-between border-t border-white/10 pt-8 md:flex-row text-sm text-zinc-500">
-                    <p>&copy; {new Date().getFullYear()} Nudge Innovation Hub. All rights reserved.</p>
-                    <div className="flex gap-6 mt-4 md:mt-0">
-                        <Link href="/privacy" className="hover:text-white">Privacy</Link>
-                        <Link href="/terms" className="hover:text-white">Terms</Link>
+                    <div>
+                        <h2>What we do</h2>
+                        <ul>
+                            {SERVICE_LINKS.map((link) => (
+                                <li key={link.href}>
+                                    <Link href={link.href}>
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
+
+                    <div>
+                        <h2>Hub</h2>
+                        <ul>
+                            {HUB_LINKS.map((link) => (
+                                <li key={link.href}>
+                                    <Link href={link.href}>
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2>More</h2>
+                        <ul>
+                            <li>
+                                <Link href="/contact">
+                                    Contact
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/privacy">
+                                    Privacy policy
+                                </Link>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://thenudgehub.com/terms"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Terms of service
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="site-footer-bottom">
+                    <p>&copy; {new Date().getFullYear()} Nudge Innovation Hub. All rights reserved.</p>
+                    <p>Registered in Nigeria, RC 8460575</p>
                 </div>
             </div>
         </footer>

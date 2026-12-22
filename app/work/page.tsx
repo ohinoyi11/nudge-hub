@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { getAll } from "@/lib/content/loaders";
 import { WorkFM } from "@/lib/content/schema";
 import { Section } from "@/components/shared/section";

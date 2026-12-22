@@ -50,7 +50,7 @@ export function ContactForm() {
                 <textarea id="message" name="message" className="flex min-h-[120px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue" placeholder="How can we help you?" required></textarea>
             </div>
 
-            <Button type="submit" className="w-full">Send Message</Button>
+            <Button type="submit" className="w-full">Open email draft</Button>
         </form>
     );
 }

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRight, FlaskConical, Clapperboard, Wrench, Palette, Search } from "lucide-react";
 import { getAll } from "@/lib/content/loaders";
 import { DepartmentFM } from "@/lib/content/schema";
+import type { IconKey } from "@/lib/content/types";
+import type { LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/shared/section";
 
-const ICONS: Record<string, any> = {
+const ICONS: Record<IconKey, LucideIcon> = {
     flask: FlaskConical,
     film: Clapperboard,
     wrench: Wrench,
