@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${syne.variable} font-sans flex min-h-screen flex-col bg-white text-zinc-900 antialiased selection:bg-brand-blue/30 selection:text-brand-black`}>
+    <html lang="en" className={`${inter.variable} ${syne.variable}`}>
+      <body className="flex min-h-screen flex-col bg-hub-ivory font-sans text-hub-black antialiased selection:bg-hub-focus/30 selection:text-hub-black">
         <Header />
         <main className="flex-1">
           {children}
