@@ -2,11 +2,13 @@ import Link from "next/link";
 import { ArrowRight, Box, Zap, Clapperboard, BarChart3, GraduationCap } from "lucide-react";
 import { getAll } from "@/lib/content/loaders";
 import { ServiceFM } from "@/lib/content/schema";
+import type { ServiceKey } from "@/lib/content/types";
+import type { LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/shared/section";
 
 // Mapping serviceKey to icons (approximate)
-const ICONS: Record<string, any> = {
+const ICONS: Record<ServiceKey, LucideIcon> = {
     "innovation-rd": Box,
     "product-venture-development": Zap,
     "media-branding": Clapperboard,
@@ -34,7 +36,7 @@ export default async function ServicesIndex() {
             <Section>
                 <div className="grid gap-8 md:grid-cols-2">
                     {services.map(({ slug, frontmatter }) => {
-                        const Icon = frontmatter.serviceKey ? ICONS[frontmatter.serviceKey] : Zap;
+                        const Icon = ICONS[frontmatter.serviceKey];
                         return (
                             <Card key={slug} className="hover:shadow-lg transition-all">
                                 <div className="flex flex-col md:flex-row gap-6">

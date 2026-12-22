@@ -3,7 +3,6 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import type { WorkFM } from "@/lib/content/schema";
 import { Section } from "@/components/shared/section";
-import { Badge } from "lucide-react";
 
 export async function generateStaticParams() {
     return getStaticParams("work");

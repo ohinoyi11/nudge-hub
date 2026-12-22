@@ -4,21 +4,18 @@ import { Section } from "@/components/shared/section";
 import { Card } from "@/components/ui/card";
 import { getFeatured } from "@/lib/content/loaders";
 import { DepartmentFM, ServiceFM, InsightFM } from "@/lib/content/schema";
-import { ArrowRight, FlaskConical, Clapperboard, Wrench, Palette, Search, Users, Target, Zap, Globe, Calendar } from "lucide-react";
+import type { IconKey } from "@/lib/content/types";
+import { ArrowRight, FlaskConical, Clapperboard, Wrench, Palette, Search, Users, Target, Zap, Globe, Calendar, type LucideIcon } from "lucide-react";
 import { FadeIn } from "@/components/shared/fade-in";
 import { HeroTitle } from "@/components/home/hero-title";
 
-const ICONS: Record<string, any> = {
+const ICONS: Record<IconKey, LucideIcon> = {
   flask: FlaskConical,
   film: Clapperboard,
   wrench: Wrench,
   palette: Palette,
   search: Search,
 };
-
-const PARTNERS = [
-  "Gates Foundation", "Mastercard Foundation", "Ford Foundation", "Lagos Business School", "Bank of Industry", "NITDA"
-];
 
 const PRINCIPLES = [
   {

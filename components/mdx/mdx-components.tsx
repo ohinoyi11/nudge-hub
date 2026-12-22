@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
+import type { ComponentPropsWithoutRef } from "react";
 
 export const mdxComponents = {
-    a: ({ href = "", children }: any) => {
+    a: ({ href = "", children }: ComponentPropsWithoutRef<"a">) => {
         const isExternal = href.startsWith("http");
         if (isExternal) {
             return (
@@ -17,7 +17,7 @@ export const mdxComponents = {
             </Link>
         );
     },
-    img: ({ src, alt, width, height }: any) => {
+    img: ({ src, alt }: ComponentPropsWithoutRef<"img">) => {
         // Use Next.js Image if we can, but fall back to img for external/untyped interactions if needed
         // Ideally we should use Image everywhere.
         if (!src) return null;

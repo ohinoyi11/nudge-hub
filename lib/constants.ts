@@ -12,7 +12,6 @@ export const FOOTER_COLUMNS = [
         title: "Company",
         links: [
             { label: "About", href: "/about" },
-            { label: "Leadership", href: "/leadership" },
             { label: "Careers", href: "/careers" },
             { label: "Contact", href: "/contact" },
         ],

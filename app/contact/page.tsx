@@ -13,7 +13,7 @@ export default function ContactPage() {
             <Section className="bg-zinc-50 border-b border-zinc-200">
                 <h1 className="text-4xl font-bold tracking-tight">Contact Us</h1>
                 <p className="mt-4 text-xl text-zinc-600 max-w-2xl">
-                    Have a project in mind or want to learn more about our work? We'd love to hear from you.
+                    Have a project in mind or want to learn more about our work? We&apos;d love to hear from you.
                 </p>
             </Section>
 

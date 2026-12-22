@@ -35,7 +35,6 @@ export function Footer() {
                     <p>&copy; {new Date().getFullYear()} Nudge Innovation Hub. All rights reserved.</p>
                     <div className="flex gap-6 mt-4 md:mt-0">
                         <Link href="/privacy" className="hover:text-white">Privacy</Link>
-                        <Link href="/terms" className="hover:text-white">Terms</Link>
                     </div>
                 </div>
             </div>

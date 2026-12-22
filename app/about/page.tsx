@@ -21,7 +21,7 @@ export default function AboutPage() {
                     <p>To provide the infrastructure, expertise, and networks necessary to turn disparate ideas into sustainable impact.</p>
 
                     <h2>Who We Are</h2>
-                    <p>Nudge Innovation Hub is more than just a co-working space—it's a venture studio, an R&D lab, and a creative production house all in one.</p>
+                    <p>Nudge Innovation Hub is more than just a co-working space—it&apos;s a venture studio, an R&amp;D lab, and a creative production house all in one.</p>
 
                     <h3>Our Approach</h3>
                     <ul>

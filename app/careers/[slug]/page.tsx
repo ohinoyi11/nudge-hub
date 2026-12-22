@@ -1,12 +1,11 @@
 import { getBySlug, getStaticParams } from "@/lib/content/loaders";
+import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import type { CareerFM } from "@/lib/content/schema";
-import { Section } from "@/components/shared/section";
 import { MapPin, Clock, Briefcase } from "lucide-react";
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
-import { ApplicationForm } from "@/components/careers/application-form";
 import { ApplyButton } from "@/components/careers/apply-button";
 
 export async function generateStaticParams() {
@@ -25,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const item = await getBySlug<CareerFM>("careers", slug);
-    const { title, description, location, type, applyUrl = null, status } = item.frontmatter;
+    const { title, location, type, applyUrl, status } = item.frontmatter;
 
     return (
         <div className="bg-zinc-50 min-h-screen py-12 md:py-20">
@@ -78,18 +77,6 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                             </div>
                         </Card>
 
-                        {/* Application Form Card */}
-                        {/* {status !== "closed" && applyUrl && (
-                            <Card id="apply-form" className="p-8 md:p-12 border-0 shadow-sm rounded-xl bg-white scroll-mt-24">
-                                <div className="mb-8 border-b border-zinc-100 pb-6">
-                                    <h3 className="text-2xl font-bold text-zinc-900 mb-2">Apply for this position</h3>
-                                    <p className="text-zinc-600">
-                                        Please fill out the form below to apply for the {title} role.
-                                    </p>
-                                </div>
-                                <ApplicationForm jobTitle={title} />
-                            </Card>
-                        )} */}
                     </div>
 
                     {/* Right Column: Sidebar (25%) */}
@@ -105,7 +92,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                                 Guiding transformation through innovation. We partner with visionaries to build and scale ventures.
                             </p>
 
-                            <a
+                            <Link
                                 href="/"
                                 className="text-sm font-medium text-brand-blue hover:text-brand-blue/80 transition-colors flex items-center gap-1"
                             >
@@ -113,7 +100,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                 </svg>
-                            </a>
+                            </Link>
                         </Card>
                     </div>
 
